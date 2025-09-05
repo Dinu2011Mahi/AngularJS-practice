@@ -26,6 +26,18 @@
     <h4>At the time of Expression {{}} </h4>
     <p>We write the code under the elements like this "<> <code>{{expresion}}</code> <>"</p>
 
-</div></code></p>
+    <!-- Use of expression -->
+     <div class="Mathamatic">
+        <p>ADD Two number {{1 + 1}}</p>
+        <p>Divide Two number {{10/2}}</p>
+        <p>Multiply Two number {{1 * 1}}</p>
+        <p>Subtract Two number {{10-2}}</p>
+    </div>
+
+    <div class="provideName" ng-init="first = 'Dinesh'; last = 'Negi'">
+        <p>First Name: {{first}}</p>
+        <p>Last Name: {{last}}</p>
+        <p>Full Name: {{first + " " + last}}</p>
+    </div>
 </body>
 </html>
