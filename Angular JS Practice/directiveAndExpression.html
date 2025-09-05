@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="Angular JS File/angular.min.js"></script>
+    <title>Use of ng-app in Angular JS</title>
+</head>
+<body ng-app="">
+    <!-- 3 important & Most use Directive -->
+     <!-- (i) ng-app  (ii) ng-model  & (iii) ng-init -->
+    <!-- ng-app is a most important Directive without that other module and even controller not work -->
+    <!-- how use of it -->
+    <div  ng-init="firstName='Dinesh'"> <!-- With ng-init we can asign value with ng-app and then assign variable with ng-init-->
+        <p>sum {{ 1 + 1 }}</p> <!-- It give the output of 2 because this curly brashes work like console-->
+        <!-- "ng-model" is also directive that help us to perform task to bind the value to {input, select, & textarea}-->
+        <p>Your Name <input type="text" ng-model="name"></p>
+        <h1>My name is {{name}}</h1>
+    </div>
+
+    <!-- Use of Expression in different different time & d/b ng-bind and Expression {{}} -->
+    <h3>D/B ng-bind and Expresson {{}} </h3>
+    <p>ng-bind and Expression {{}} is same but their way of witting is different</p>
+    <h4>At the time of ng-bind</h4>
+    <p>We write it inside the element like "< ng-bind="username">"</p>
+    <h4>At the time of Expression {{}} </h4>
+    <p>We write the code under the elements like this "<> <code>{{expresion}}</code> <>"</p>
+
+</div></code></p>
+</body>
+</html>
