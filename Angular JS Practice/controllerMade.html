@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controller</title>
+    <script src="Angular JS File/angular.min.js"></script>
+</head>
+<body>
+    <div ng-app="practice">
+        <div ng-controller="firstController">
+            <p>Full Name: {{firstName + " " + lastName}}</p>
+        </div>
+        <p>{{1 + 2}}</p>
+    </div>
+
+    <script>
+        let app = angular.module("practice", []);
+        app.controller("firstController", function($scope){
+            $scope.firstName = "Dinesh";
+            $scope.lastName = "Negi";
+        })
+    </script>
+</body>
+</html>
