@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filter Concept</title>
+    <script src="Angular JS File/angular.min.js"></script>
+</head>
+<body>
+    <div ng-app="filterPractice">
+        <div ng-controller="newControl">
+            <p ng-repeat="name in names | filter:'i'">{{name}}</p> <!--In this repeat directive which help us to show our data from the names scope to the name and we can filter that name according to our use-->
+        </div>
+
+    </div>
+    <script>
+        let someone = angular.module("filterPractice", []);
+        someone.controller("newControl", function($scope){
+            // Make a scope of array that carry name
+            $scope.names = ["Chandan", "Dinesh", "Dhoni", "Virat", "Krishna", "Manmohan", "Shivam"];
+        })
+    </script>
+</body>
+</html>
