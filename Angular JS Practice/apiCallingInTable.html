@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Show in Table</title>
+    <script src="Angular JS File/angular.min.js"></script>  
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            color: white;
+        }
+
+        .container{
+            margin: 50px 40px;
+            background-color: rgba(78, 46, 3, 0.9);
+            padding: 20px 40px;
+        }
+
+        h1{
+            text-align: center;
+            text-decoration: underline double white;
+            /* text-decoration-line: underline;
+            text-decoration-style: double;
+            text-decoration-color: black;    */
+            padding: 20px;
+        }
+
+        table, thead, tr, td, th{
+            /* border: 2px solid black;
+            border-collapse: collapse; */
+            padding: 10px;
+        }
+
+        table thead th{
+            font-size: 20px;
+            font-weight: 700;
+            background-color: rgba(255, 153, 0, 0.8);
+        }
+
+        table tbody tr td{
+            font-size: 18px;
+        }
+
+        .table_data:hover{
+            color:white;
+            background-color: rgb(255, 153, 0);
+        }
+
+        tbody tr:nth-child(odd){
+            background-color: rgba(255, 153, 0, 0.4);
+        }
+
+        tbody tr:nth-child(even){
+            background-color: rgba(255, 153, 0, 0.8);
+        }
+    </style>  
+</head>
+<body ng-app="apiUse">
+    <div ng-controller="secondMakeController" class="container">
+        <h1>Products Details</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th> 
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                    <th>Image</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="datas in accessData " class="table_data">
+                    <td>{{datas.id}}</td>
+                    <td>{{datas.title | limitTo: 10 }}</td> <!-- When you use "limitTo:", it help you to perform limitation in word.-->
+                    <td>{{datas.description | limitTo: 100}}</td>
+                    <td>₹{{datas.price}}</td>
+                    <td><img src="{{datas.image}}" alt="product image" width="60px" height="60px"/></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <script>
+        let firstStep = angular.module("apiUse", []);
+        firstStep.controller("secondMakeController", function($scope, $http){
+            $http(
+                {
+                    method: "GET",
+                    url: "https://fakestoreapi.com/products"
+                }
+            ).then(
+                (response) => {
+                    $scope.accessData = response.data 
+                }, (error) => {
+                    console.log(error)
+                }
+            )
+        })
+    </script>
+</body>
+</html>
