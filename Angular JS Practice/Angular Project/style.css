@@ -1,0 +1,119 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  /* font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; */
+}
+
+/* Header Start */
+
+header .container {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 50px;
+  text-align: center;
+  align-items: center;
+}
+
+header .container figure {
+  display: flex;
+  align-items: center;
+}
+
+header .container figure span {
+  font-size: 1.9rem;
+  font-weight: 600;
+}
+
+header .container figure span:hover {
+  color: rgba(0, 0, 255, 0.8);
+}
+
+header .container figure img {
+  width: 8rem;
+}
+
+header .container .logo_title {
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+header .container nav ul {
+  display: flex;
+  gap: 20px;
+  font-size: 1.9rem;
+  font-weight: 600;
+}
+
+header .container nav ul li {
+  list-style: none;
+}
+
+header .container nav ul li a {
+  text-decoration: none;
+  color: black;
+}
+
+header .container nav ul li a:hover {
+  color: rgba(0, 0, 255, 0.8);
+  cursor: pointer;
+}
+/* Header End */
+
+main .container_content {
+  text-align: center;
+  align-content: center;
+  background-color: rgba(0, 0, 0, 0.09);
+  height: 38rem;
+}
+
+main .container_content span {
+  font-size: 3rem;
+  padding-bottom: 20px;
+  line-height: 4.5rem;
+  font-weight: 600;
+}
+
+main .container_content p {
+  font-size: 1.5rem;
+  padding-bottom: 20px;
+  line-height: 1rem;
+}
+
+main .container_content .btn {
+  border: none;
+  background-color: rgba(0, 0, 255, 0.8);
+  font-size: 1rem;
+  color: white;
+  margin-top: 2rem;
+  padding: 10px 20px;
+  border-radius: 10px;
+}
+
+main .container_content .btn:hover {
+  background-color: rgba(2, 102, 224, 0.8);
+}
+
+main .product_title{
+  margin: 38px 0px;
+  text-align: center;
+}
+main .product_title span{
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+/* 
+main .container_product{
+  display: flex;
+  margin: 0px 50px;
+}
+
+main .container_product .product1{
+
+} */
+
+#product{
+  margin: 0px 50px 0px 50px;
+}
+

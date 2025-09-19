@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Make Friend Site</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="../Angular JS File/angular.min.js"></script>
+  </head>
+  <body ng-app="appleStore">
+    <header>
+      <div class="container">
+        <figure>
+          <img src="./Asset/image/Kiyanalogo.jpeg" alt="Site Logo" />
+          <span>Kiyana k Tech</span>
+        </figure>
+        <div class="logo_title">
+          <span>Tech Solution Expert</span>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="#product">Product</a></li>
+            <li><a href="#support">Support</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="container_content">
+        <span>Your One-Stop Apple Product & Support Hub</span>
+        <p>
+          Buy the latest Apple devices and get premium customer support in one
+          place.
+        </p>
+        <button class="btn">Explore Product</button>
+      </div>
+      
+      <section id="product" ng-controller="newController">
+      <div class="product_title">
+        <span>Our Apple Product</span>
+      </div>
+
+      <div class="container_product" ng-repeat="appleProduct in appleData">
+        <div class="product_data">
+            <figure>
+                <img src="{{appleProduct.image}}" alt="Product Image">
+            </figure>
+            <div class="product_info">
+                <h2>{{appleProduct.title}}</h2>
+                <p>{{appleProduct.description}}</p>
+            </div>
+        </div>
+      </div>
+      </section>
+    </main>
+
+    <!-- Angular JS Script Start -->
+     <script>
+        let createStore = angular.module("appleStore", []);
+        createStore.controller("newController", function($scope, $http){
+            $http(
+                {
+                    response: "GET", url: "https://fakestoreapi.com/products"
+                }
+            ).then(
+                (response) => {
+                    $scope.appleData = response.data;
+                }, (error) => {
+                    console.log(error);
+                }
+            )
+        })
+     </script>
+  </body>
+</html>
