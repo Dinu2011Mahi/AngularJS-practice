@@ -1,0 +1,36 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.container{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.container .product{
+    margin: 40px;
+    justify-items: center;
+    text-align: center;
+    border: 3px solid black;
+}
+/* 
+.container .product figure:nth-child(odd){
+    background-color: tomato;
+}
+
+.container .product figure:nth-child(even){
+    background-color: aqua;
+} */
+
+.container .product figure img{
+    width: 200px;
+    height: 300px;
+    padding: 20px;
+}
+
+.container .product .imageData .description{
+    text-align: justify;
+    padding: 10px 20px;
+}

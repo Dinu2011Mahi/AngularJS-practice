@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Normal Site</title>
+    <script src="../Angular JS File/angular.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body ng-app="krishna"> 
+    <div class="container" ng-controller="createController">
+        <div class="product" ng-repeat="arman in arjunSir">
+            <figure>
+                <img src="{{arman.image}}" alt="product image"/>
+            </figure>
+            <div class="imageData">
+                <h3>{{arman.title | limitTo: 20}}</h3>
+                <p class="description">{{arman.description | limitTo: 200}}</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let making = angular.module("krishna", [])
+        making.controller('createController', function($scope, $http){
+            $http(
+                {
+                    method:"GET",
+                    url: "https://fakestoreapi.com/products"
+                }
+            ).then(
+                (response) => {
+                    $scope.arjunSir = response.data;
+                }, (error) =>{
+                    console.log(error);
+                }
+            )
+        })
+    </script>
+</body>
+</html>
